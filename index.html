@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE FATE - The Letter</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      border: 2px solid #ffffff;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    h1 {
+      font-size: 1.1rem;
+      color: #aaaaaa;
+      margin-top: 0;
+      letter-spacing: 2px;
+    }
+    p.pergunta {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 140px;
+      background-color: #000000;
+      color: #ffff00;
+      border: 1px solid #555555;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.05rem;
+      padding: 12px;
+      box-sizing: border-box;
+      resize: none;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #ffff00;
+    }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 14px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover, button:active {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    #status {
+      margin-top: 15px;
+      color: #aaaaaa;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>THE FATE - LETTER</h1>
+    <p class="pergunta">Where do you think Ray will pass along the traced path?</p>
+    
+    <textarea id="resposta" maxlength="280" placeholder="Write your answer here..."></textarea>
+    
+    <button id="btnEnviar" onclick="enviarCarta()">[ SEAL THE LETTER ]</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbx2mcH2tCaOnrWqf3gbJ86DdS4MyomvXGqA1U_tipCCJpJMooo72kzt-Ops2ByspKh8/exec";
+
+    function enviarCarta() {
+      const texto = document.getElementById("resposta").value.trim();
+      const btn = document.getElementById("btnEnviar");
+      const status = document.getElementById("status");
+
+      if (texto.length < 2) {
+        status.innerText = "Write something before sealing.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "SEALING...";
+      status.innerText = "";
+
+      const dados = {
+        personagem: "Ray (Mobile Web)",
+        previsao: texto,
+        data_envio: new Date().toLocaleString()
+      };
+
+      fetch(URL_SCRIPT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(dados)
+      })
+      .then(() => {
+        document.getElementById("resposta").disabled = true;
+        btn.style.display = "none";
+        status.style.color = "#ffff00";
+        status.innerText = "Letter sealed. Your answer has been recorded.";
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.innerText = "[ SEAL THE LETTER ]";
+        status.innerText = "Connection error. Try again.";
+      });
+    }
+  </script>
+
+</body>
+</html>
